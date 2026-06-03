@@ -1,0 +1,141 @@
+using System;
+public interface IAnimal
+{
+void EmitirSom();
+}
+public abstract class Animal : IAnimal
+{
+private string _nome;
+private string _tipo;
+public string Nome
+{
+get { return _nome; }
+set { _nome = value; }
+}
+public string Tipo
+{
+get { return _tipo; }
+set { _tipo = value; }
+}
+public abstract void EmitirSom();
+}
+public class Cachorro : Animal
+{
+public Cachorro()
+{
+Nome = "Cachorro";
+Tipo = "cachorro";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("Au au!");
+}
+}
+public class Gato : Animal
+{
+public Gato()
+{
+Nome = "Gato";
+Tipo = "gato";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("Miau!");
+}
+}
+public class Leao : Animal
+{
+public Leao()
+{
+Nome = "Leão";
+Tipo = "leao";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("Roarr!");
+}
+}
+public class Cobra : Animal
+{
+public Cobra()
+{
+Nome = "cobra";
+Tipo = "cobra";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("ssssssih!");
+}
+}
+public class Galinha : Animal
+{
+public Galinha()
+{
+Nome = "galinha";
+Tipo = "galinha";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("Pó pó pó!");
+}
+}
+public class Galo : Animal
+{
+public Galo()
+{
+Nome = "galo";
+Tipo = "galo";
+}
+public override void EmitirSom()
+{
+Console.WriteLine("Cocoricó!");
+}
+}
+class Program
+{
+static void Main(string[] args)
+{
+Console.WriteLine("Sistema de Zoologico");
+while (true)
+{
+Console.Write("Digite o animal (ou digite sair): ");
+string entrada = Console.ReadLine().ToLower();
+if (entrada == "sair")
+break;
+if (entrada == "cachorro")
+{
+Cachorro cachorro = new Cachorro();
+cachorro.EmitirSom();
+}
+else if (entrada == "gato")
+{
+Gato gato = new Gato();
+gato.EmitirSom();
+}
+else if (entrada == "leão")
+{
+Leao leao = new Leao();
+leao.EmitirSom();
+}
+else if (entrada == "cobra")
+{
+Cobra cobra= new Cobra();
+cobra.EmitirSom();
+}
+else if (entrada == "galinha")
+{
+Galinha galinha = new Galinha();
+galinha.EmitirSom();
+}
+else if (entrada == "galo")
+{
+Galo galo = new Galo();
+galo.EmitirSom();
+}
+else
+{
+Console.WriteLine("Animal nao cadastrado.");
+}
+}
+}
+}
